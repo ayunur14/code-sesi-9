@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Portfolio Tutorial - Start Here</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 3rem 1rem;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        background: white;
+        padding: 3rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 3rem;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        color: #667eea;
+        margin-bottom: 0.5rem;
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .emoji-lg {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .card h2 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .card p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .files {
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        list-style: none;
+      }
+
+      .files li {
+        padding: 0.5rem 0;
+        color: #334;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .files li:last-child {
+        border-bottom: none;
+      }
+
+      .files a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      .files a:hover {
+        color: #764ba2;
+      }
+
+      .file-icon {
+        margin-right: 0.5rem;
+        color: #999;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: #667eea;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #764ba2;
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: #f0f0f0;
+        color: #667eea;
+      }
+
+      .btn-secondary:hover {
+        background: #e0e0e0;
+      }
+
+      .status {
+        background: #e8f5e9;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 4px solid #4caf50;
+        margin: 1rem 0;
+        color: #2e7d32;
+      }
+
+      .status strong {
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      .feature-item {
+        background: #f9f9f9;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 3px solid #667eea;
+      }
+
+      .feature-item h4 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
+      }
+
+      .feature-item p {
+        font-size: 0.9rem;
+        margin: 0;
+        color: #666;
+      }
+
+      .separator {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #667eea, transparent);
+        margin: 2rem 0;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 2rem 0;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        background: #667eea;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      .timeline-item:nth-child(n + 2)::before {
+        content: "";
+        position: absolute;
+        left: 19px;
+        top: 40px;
+        width: 2px;
+        height: 60px;
+        background: #ddd;
+      }
+
+      .step-content h3 {
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+
+      .step-content p {
+        color: #666;
+        font-size: 0.95rem;
+      }
+
+      .footer {
+        text-align: center;
+        color: white;
+        padding: 2rem;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        margin-top: 3rem;
+      }
+
+      .footer a {
+        color: #ffd700;
+        text-decoration: none;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8rem;
+        }
+
+        .btn-group {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <span class="emoji-lg">🎨</span>
+        <h1>Tutorial Website Portofolio Pribadi</h1>
+        <p>
+          Panduan lengkap membuat website portofolio modern, responsif, dan
+          profesional dengan HTML, CSS & JavaScript
+        </p>
+      </div>
+
+      <!-- Status -->
+      <div class="status">
+        <strong>✅ Status: Siap Digunakan</strong>
+        Semua file telah disiapkan dan siap untuk dikustomisasi sesuai kebutuhan
+        Anda.
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="grid">
+        <!-- Card 1: Website Files -->
+        <div class="card">
+          <h2>🎯 File Website</h2>
+          <p>File-file utama website yang sudah siap pakai:</p>
+          <ul class="files">
+            <li>
+              <span class="file-icon">📄</span><strong>index.html</strong> -
+              Struktur HTML
+            </li>
+            <li>
+              <span class="file-icon">🎨</span><strong>styles.css</strong> -
+              Styling & gradien
+            </li>
+            <li>
+              <span class="file-icon">⚙️</span><strong>script.js</strong> -
+              Interaktivitas
+            </li>
+          </ul>
+          <p style="font-size: 0.9rem; color: #999; margin-top: 1rem">
+            ↳ Buka
+            <code
+              style="background: #f5f5f5; padding: 2px 5px; border-radius: 3px"
+              >index.html</code
+            >
+            untuk preview
+          </p>
+        </div>
+
+        <!-- Card 2: Documentation -->
+        <div class="card">
+          <h2>📚 Dokumentasi</h2>
+          <p>Panduan lengkap dan berbagai resource:</p>
+          <ul class="files">
+            <li>
+              <span class="file-icon">📖</span><a href="#readme">README.md</a> -
+              Penjelasan detail
+            </li>
+            <li>
+              <span class="file-icon">🚀</span
+              ><a href="#quickstart">QUICKSTART.md</a> - Setup cepat
+            </li>
+            <li>
+              <span class="file-icon">💻</span
+              ><a href="#snippets">SNIPPETS.md</a> - Code additions
+            </li>
+          </ul>
+          <div class="btn-group" style="margin-top: 1rem">
+            <button class="btn btn-secondary" onclick="viewFile('README.md')">
+              Baca README
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="viewFile('QUICKSTART.md')">
+              Quick Start
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Features -->
+        <div class="card">
+          <h2>⭐ Fitur Website</h2>
+          <p>Website ini sudah dilengkapi dengan:</p>
+          <div class="features">
+            <div class="feature-item">
+              <h4>📱 Responsive</h4>
+              <p>Bekerja di semua device</p>
+            </div>
+            <div class="feature-item">
+              <h4>✨ Modern Design</h4>
+              <p>Gradient & shadow effects</p>
+            </div>
+            <div class="feature-item">
+              <h4>🎬 Animasi</h4>
+              <p>Scroll & hover effects</p>
+            </div>
+            <div class="feature-item">
+              <h4>🍔 Menu Mobile</h4>
+              <p>Hamburger navigation</p>
+            </div>
+            <div class="feature-item">
+              <h4>📧 Contact Form</h4>
+              <p>Dengan validasi</p>
+            </div>
+            <div class="feature-item">
+              <h4>🔗 Social Links</h4>
+              <p>Media sosial terintegrasi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <!-- Setup Timeline -->
+      <div class="card">
+        <h2>🚀 Langkah-Langkah Memulai</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Baca QUICKSTART.md</h3>
+              <p>Panduan cepat 30 menit untuk customisasi dasar website Anda</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Edit index.html</h3>
+              <p>
+                Update nama, deskripsi, skills, dan projects dengan informasi
+                Anda
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Customize Warna (Opsional)</h3>
+              <p>Edit CSS variables di styles.css untuk mengubah tema warna</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Test di Browser</h3>
+              <p>
+                Buka index.html dan test di desktop & mobile (F12 untuk
+                DevTools)
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h3>Deploy Online</h3>
+              <p>Upload ke Netlify, GitHub Pages, atau Vercel (gratis!)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <!-- Learning Resources -->
+      <div class="grid">
+        <div class="card">
+          <h2>📖 Apa yang Akan Anda Pelajari</h2>
+          <ul class="files">
+            <li>✅ Struktur HTML5 semantic</li>
+            <li>✅ CSS3 modern (Grid, Flexbox)</li>
+            <li>✅ Animasi & transitions</li>
+            <li>✅ Responsive design</li>
+            <li>✅ JavaScript DOM manipulation</li>
+            <li>✅ Form validation</li>
+            <li>✅ Best practices</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>🎨 Bonus Code Snippets</h2>
+          <p>
+            File SNIPPETS.md berisi 10+ fitur tambahan yang bisa Anda tambahkan:
+          </p>
+          <ul class="files">
+            <li>🌙 Dark mode toggle</li>
+            <li>🔔 Live chat widget</li>
+            <li>📊 Scroll progress bar</li>
+            <li>⬆️ Back-to-top button</li>
+            <li>🖼️ Lightbox untuk images</li>
+            <li>⏱️ Typewriter effect</li>
+            <li>...dan masih banyak lagi!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div
+        style="
+          background: white;
+          padding: 2rem;
+          border-radius: 12px;
+          margin: 2rem 0;
+          text-align: center;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        ">
+        <h2 style="color: #667eea; margin-bottom: 1.5rem">⚡ Quick Actions</h2>
+        <div class="btn-group" style="justify-content: center">
+          <button class="btn btn-primary" onclick="openFile('index.html')">
+            👁️ Preview Website
+          </button>
+          <button class="btn btn-secondary" onclick="openFile('README.md')">
+            📖 Baca Dokumentasi
+          </button>
+          <button class="btn btn-secondary" onclick="openFile('QUICKSTART.md')">
+            🚀 Quick Start
+          </button>
+          <button class="btn btn-secondary" onclick="openFile('SNIPPETS.md')">
+            💻 Code Snippets
+          </button>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card">
+        <h2>❓ FAQ - Pertanyaan Umum</h2>
+
+        <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 0.5rem">
+          Q: Bagaimana cara membuka preview website?
+        </h3>
+        <p style="margin-bottom: 1.5rem">
+          A: Klik kanan pada file
+          <code style="background: #f5f5f5; padding: 2px 5px">index.html</code>
+          → "Open with" → Pilih browser Anda, atau cukup double-click file
+          tersebut.
+        </p>
+
+        <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 0.5rem">
+          Q: Apakah perlu internet untuk menjalankan website?
+        </h3>
+        <p style="margin-bottom: 1.5rem">
+          A: Untuk menjalankan secara lokal (offline), ya bisa. Tapi icon dari
+          Font Awesome memerlukan CDN (internet), jadi untuk menggunakan icon
+          perlu online.
+        </p>
+
+        <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 0.5rem">
+          Q: Bagaimana cara menambah section/fitur baru?
+        </h3>
+        <p style="margin-bottom: 1.5rem">
+          A: Lihat file SNIPPETS.md untuk 10+ code snippets siap pakai yang bisa
+          Anda copy-paste langsung!
+        </p>
+
+        <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 0.5rem">
+          Q: Berapa lama untuk setup website?
+        </h3>
+        <p style="margin-bottom: 1.5rem">
+          A: Sekitar 30 menit jika ikuti QUICKSTART.md. Waktu tergantung berapa
+          banyak customisasi yang Anda lakukan.
+        </p>
+
+        <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 0.5rem">
+          Q: Apa cara terbaik untuk deploy website?
+        </h3>
+        <p style="margin-bottom: 1.5rem">
+          A: Pilihan gratis: <strong>Netlify</strong> (paling mudah - drag &
+          drop), <strong>GitHub Pages</strong>, atau <strong>Vercel</strong>.
+          Lihat README.md untuk detail.
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>
+          🎉 <strong>Selamat!</strong> Anda sudah memiliki website portofolio
+          yang lengkap dan siap digunakan.
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.9rem">
+          Dibuat untuk <strong>Horizon DG 2026 Pagi</strong> |
+          <a href="https://developer.mozilla.org/" target="_blank">MDN Docs</a>
+          | <a href="https://css-tricks.com/" target="_blank">CSS-Tricks</a> |
+          <a href="https://fontawesome.com/" target="_blank">Font Awesome</a>
+        </p>
+        <p style="margin-top: 1rem; color: #ddd; font-size: 0.85rem">
+          ✨ Happy Coding! Semoga website Anda sukses dan menarik banyak
+          visitors! 🚀
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function openFile(filename) {
+        // Show message about file location
+        alert(
+          `📂 File: ${filename}\n\n✅ Lokasi: code sesi 9/${filename}\n\nBuka file dengan:\n• Text Editor (untuk .md & .js)\n• Browser (untuk .html)`
+        );
+      }
+
+      function viewFile(filename) {
+        openFile(filename);
+      }
+    </script>
+  </body>
+</html>

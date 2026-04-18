@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri Komik</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .header {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .header h1 {
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        color: white;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-5px);
+      }
+
+      .viewer-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      .viewer-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .viewer-header h2 {
+        font-size: 1.3rem;
+      }
+
+      .viewer-controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .control-btn {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .control-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+      }
+
+      .control-btn:active {
+        transform: scale(0.95);
+      }
+
+      .control-input {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 8px 12px;
+        border-radius: 6px;
+        width: 60px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .control-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .pdf-viewer {
+        width: 100%;
+        min-height: 600px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: auto;
+      }
+
+      #pdf-canvas {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .pdf-loading {
+        text-align: center;
+        color: #999;
+      }
+
+      .pdf-loading i {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        display: block;
+        animation: spin 2s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .pdf-info {
+        background: #f0f0f0;
+        padding: 15px 20px;
+        text-align: center;
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .page-indicator {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 8px 15px;
+        border-radius: 6px;
+      }
+
+      .download-button {
+        background: #00d2d3;
+      }
+
+      .download-button:hover {
+        background: #00b8ba;
+      }
+
+      .fullscreen-button {
+        background: #5f27cd;
+      }
+
+      .fullscreen-button:hover {
+        background: #4a1fa3;
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 20px;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .viewer-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .viewer-controls {
+          justify-content: center;
+          width: 100%;
+        }
+
+        .pdf-viewer {
+          min-height: 400px;
+        }
+
+        .control-input {
+          width: 50px;
+          font-size: 0.9rem;
+        }
+      }
+
+      .error-message {
+        background: #ffebee;
+        color: #c62828;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border-left: 4px solid #c62828;
+      }
+
+      .success-message {
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #2e7d32;
+      }
+
+      /* ===== CUSTOM CURSOR ===== */
+      body {
+        cursor: none;
+      }
+
+      #cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(45deg, #ff6b9d, #c44569);
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(45deg);
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s ease;
+        box-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+      }
+
+      #cursor::before {
+        content: "♥";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      #cursor:hover {
+        transform: rotate(45deg) scale(1.2);
+        animation: bounce 0.6s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: rotate(45deg) scale(1.2) translateY(0);
+        }
+        40% {
+          transform: rotate(45deg) scale(1.2) translateY(-5px);
+        }
+        60% {
+          transform: rotate(45deg) scale(1.2) translateY(-3px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html#about" class="back-button">
+        <i class="fas fa-arrow-left"></i> Kembali
+      </a>
+
+      <div class="header">
+        <h1>📚 Galeri Komik</h1>
+        <p>
+          Baca komik-komik terbaru saya di sini. File ini menampilkan komik
+          dalam format PDF yang dapat dinavigasi dengan mudah.
+        </p>
+      </div>
+
+      <!-- <div class="success-message">
+        ℹ️ File PDF ini adalah dummy placeholder. Silahkan ganti ke komik buatan
+        Anda dengan nama file yang sama: <strong>comic.pdf</strong>
+      </div> -->
+
+      <div class="viewer-container">
+        <div class="viewer-header">
+          <h2>Comic Viewer</h2>
+          <div class="viewer-controls">
+            <button
+              class="control-btn"
+              onclick="previousPage()"
+              title="Previous">
+              <i class="fas fa-chevron-left"></i> Prev
+            </button>
+            <div class="page-indicator">
+              <input
+                type="number"
+                id="pageInput"
+                class="control-input"
+                min="1"
+                value="1"
+                title="Page number" />
+              <span style="margin: 0 5px"
+                >/ <span id="totalPages">0</span></span
+              >
+            </div>
+            <button class="control-btn" onclick="nextPage()" title="Next">
+              Next <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="control-btn" onclick="zoomIn()" title="Zoom In">
+              <i class="fas fa-search-plus"></i>
+            </button>
+            <button class="control-btn" onclick="zoomOut()" title="Zoom Out">
+              <i class="fas fa-search-minus"></i>
+            </button>
+            <button
+              class="control-btn fullscreen-button"
+              onclick="toggleFullscreen()"
+              title="Fullscreen">
+              <i class="fas fa-expand"></i> Fullscreen
+            </button>
+            <button
+              class="control-btn download-button"
+              onclick="downloadPDF()"
+              title="Download">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+        </div>
+
+        <div class="pdf-viewer" id="pdfViewer">
+          <div class="pdf-loading">
+            <i class="fas fa-spinner"></i>
+            <p>Loading PDF...</p>
+          </div>
+        </div>
+
+        <div class="pdf-info" id="pdfInfo">Ready to display PDF file</div>
+      </div>
+    </div>
+
+    <script>
+      // PDF.js setup
+      pdfjsLib.getDocument.globalPromise = pdfjsLib.getDocument;
+
+      let pdfDoc = null;
+      let pageNum = 1;
+      let pageRendering = false;
+      let pageNumPending = null;
+      let scale = 1.5;
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const pdfViewer = document.getElementById("pdfViewer");
+
+      // Append canvas ke viewer
+      pdfViewer.innerHTML = "";
+      pdfViewer.appendChild(canvas);
+
+      /**
+       * Render halaman PDF
+       */
+      function renderPage(num) {
+        pageRendering = true;
+        pdfDoc.getPage(num).then(function (page) {
+          const viewport = page.getViewport({ scale: scale });
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          const renderContext = {
+            canvasContext: ctx,
+            viewport: viewport,
+          };
+
+          page.render(renderContext).promise.then(function () {
+            pageRendering = false;
+            if (pageNumPending !== null) {
+              renderPage(pageNumPending);
+              pageNumPending = null;
+            }
+            updatePageInfo();
+          });
+        });
+      }
+
+      /**
+       * Queue page for rendering
+       */
+      function queueRenderPage(num) {
+        if (pageRendering) {
+          pageNumPending = num;
+        } else {
+          renderPage(num);
+        }
+      }
+
+      /**
+       * Previous page
+       */
+      function previousPage() {
+        if (pageNum <= 1) return;
+        pageNum--;
+        document.getElementById("pageInput").value = pageNum;
+        queueRenderPage(pageNum);
+      }
+
+      /**
+       * Next page
+       */
+      function nextPage() {
+        if (pageNum >= pdfDoc.numPages) return;
+        pageNum++;
+        document.getElementById("pageInput").value = pageNum;
+        queueRenderPage(pageNum);
+      }
+
+      /**
+       * Go to specific page
+       */
+      function goToPage() {
+        const num = parseInt(document.getElementById("pageInput").value);
+        if (num >= 1 && num <= pdfDoc.numPages) {
+          pageNum = num;
+          queueRenderPage(pageNum);
+        }
+      }
+
+      /**
+       * Zoom in
+       */
+      function zoomIn() {
+        scale += 0.25;
+        if (scale > 3) scale = 3;
+        queueRenderPage(pageNum);
+      }
+
+      /**
+       * Zoom out
+       */
+      function zoomOut() {
+        scale -= 0.25;
+        if (scale < 0.5) scale = 0.5;
+        queueRenderPage(pageNum);
+      }
+
+      /**
+       * Update page info
+       */
+      function updatePageInfo() {
+        document.getElementById(
+          "pdfInfo"
+        ).textContent = `Halaman ${pageNum} dari ${
+          pdfDoc.numPages
+        } | Zoom: ${Math.round(scale * 100)}%`;
+      }
+
+      /**
+       * Toggle fullscreen
+       */
+      function toggleFullscreen() {
+        const elem = document.getElementById("pdfViewer");
+        if (!document.fullscreenElement) {
+          elem.requestFullscreen().catch((err) => {
+            alert("Error attempting to enable fullscreen: " + err.message);
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      }
+
+      /**
+       * Download PDF
+       */
+      function downloadPDF() {
+        const link = document.createElement("a");
+        link.href = "comic.pdf";
+        link.download = "comic.pdf";
+        link.click();
+      }
+
+      // Page input change
+      document.getElementById("pageInput").addEventListener("change", goToPage);
+      document
+        .getElementById("pageInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") goToPage();
+        });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") previousPage();
+        if (e.key === "ArrowRight") nextPage();
+      });
+
+      /**
+       * Load PDF
+       */
+      pdfjsLib
+        .getDocument("comic.pdf")
+        .promise.then(function (pdf) {
+          pdfDoc = pdf;
+          document.getElementById("totalPages").textContent = pdf.numPages;
+          renderPage(pageNum);
+        })
+        .catch(function (error) {
+          pdfViewer.innerHTML = `
+                <div class="error-message">
+                    <strong>Error:</strong> Tidak dapat memuat file PDF. 
+                    <br>Pastikan file <strong>comic.pdf</strong> ada di folder yang sama.
+                    <br><br>Error: ${error.message}
+                </div>
+            `;
+        });
+    </script>
+    <script>
+      // ===== CUSTOM CURSOR =====
+      const cursor = document.getElementById("cursor");
+      let mouseX = 0;
+      let mouseY = 0;
+      let cursorX = 0;
+      let cursorY = 0;
+
+      document.addEventListener("mousemove", function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function updateCursor() {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+
+        cursor.style.left = cursorX - 10 + "px";
+        cursor.style.top = cursorY - 10 + "px";
+
+        requestAnimationFrame(updateCursor);
+      }
+
+      updateCursor();
+
+      // Add hover effects for interactive elements
+      const interactiveElements = document.querySelectorAll(
+        "a, button, .control-btn"
+      );
+
+      interactiveElements.forEach((element) => {
+        element.addEventListener("mouseenter", function () {
+          cursor.style.transform = "rotate(45deg) scale(1.5)";
+          cursor.style.boxShadow = "0 0 20px rgba(255, 107, 157, 0.8)";
+        });
+
+        element.addEventListener("mouseleave", function () {
+          cursor.style.transform = "rotate(45deg) scale(1)";
+          cursor.style.boxShadow = "0 0 10px rgba(255, 107, 157, 0.5)";
+        });
+      });
+    </script>
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+  </body>
+</html>

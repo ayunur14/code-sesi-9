@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎓 Interactive 3D Demo - CSS 3D Transforms</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 2rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .header h1 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .demo-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .demo-card h2 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .demo-area {
+        width: 100%;
+        height: 300px;
+        background: #f9f9f9;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 1rem 0;
+        position: relative;
+        overflow: hidden;
+        border: 2px dashed #ccc;
+      }
+
+      .demo-info {
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+        margin: 1rem 0;
+      }
+
+      /* ===== 3D DEMO 1: Basic Flip ===== */
+      .flip-card-wrapper {
+        perspective: 1000px;
+        width: 150px;
+        height: 150px;
+      }
+
+      .flip-card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+
+      .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        transform-style: preserve-3d;
+      }
+
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 2rem;
+      }
+
+      .flip-front {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .flip-back {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        transform: rotateY(180deg);
+      }
+
+      /* ===== 3D DEMO 2: Tilt Effect ===== */
+      .tilt-card-wrapper {
+        perspective: 1200px;
+        width: 150px;
+        height: 150px;
+      }
+
+      .tilt-card {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #00d2d3 0%, #3a7bd5 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+
+      /* ===== 3D DEMO 3: Rotation Animation ===== */
+      .rotate-card {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #ff8c42 0%, #ff6b6b 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 2rem;
+        animation: rotate3d 6s infinite;
+      }
+
+      @keyframes rotate3d {
+        0% {
+          transform: rotateX(0deg) rotateY(0deg);
+        }
+        25% {
+          transform: rotateX(180deg) rotateY(0deg);
+        }
+        50% {
+          transform: rotateX(180deg) rotateY(180deg);
+        }
+        75% {
+          transform: rotateX(0deg) rotateY(180deg);
+        }
+        100% {
+          transform: rotateX(0deg) rotateY(0deg);
+        }
+      }
+
+      .controls {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #764ba2;
+        transform: translateY(-2px);
+      }
+
+      .output {
+        background: #2d2d2d;
+        color: #4ade80;
+        padding: 1rem;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+        margin-top: 1rem;
+        min-height: 50px;
+      }
+
+      .step-guide {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        border-left: 4px solid #667eea;
+        margin-top: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-guide h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .step-guide ol {
+        margin-left: 2rem;
+        color: #666;
+        line-height: 1.8;
+      }
+
+      .step-guide li {
+        margin-bottom: 1rem;
+      }
+
+      .highlight {
+        background: #fff3cd;
+        padding: 0.2rem 0.4rem;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎓 CSS 3D Transforms - Interactive Demo</h1>
+        <p>Pelajari CSS 3D dengan demo interaktif real-time</p>
+      </div>
+
+      <div class="demo-grid">
+        <!-- Demo 1: Basic Flip -->
+        <div class="demo-card">
+          <h2>📱 Demo 1: Basic Flip</h2>
+          <div class="demo-area">
+            <div class="flip-card-wrapper">
+              <div class="flip-card">
+                <div class="flip-card-inner">
+                  <div class="flip-face flip-front">Front</div>
+                  <div class="flip-face flip-back">Back</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-info">
+            <strong>Instruksi:</strong> Hover di atas kartu untuk lihat flip
+            effect
+          </div>
+          <div class="code-block">
+            .flip-card-inner:hover { transform: rotateY(180deg); }
+          </div>
+        </div>
+
+        <!-- Demo 2: Tilt Effect -->
+        <div class="demo-card">
+          <h2>🎯 Demo 2: Mouse Tilt</h2>
+          <div class="demo-area">
+            <div class="tilt-card-wrapper" id="tiltDemo">
+              <div class="tilt-card">Tilt</div>
+            </div>
+          </div>
+          <div class="demo-info">
+            <strong>Instruksi:</strong> Gerakkan mouse di atas untuk lihat tilt
+            effect
+          </div>
+          <div class="code-block">
+            rotateX = (y - centerY) * 0.1 rotateY = (centerX - x) * 0.1
+          </div>
+        </div>
+
+        <!-- Demo 3: Auto Rotate -->
+        <div class="demo-card">
+          <h2>🔄 Demo 3: Auto Rotate</h2>
+          <div class="demo-area">
+            <div class="rotate-card">3D</div>
+          </div>
+          <div class="demo-info">
+            <strong>Instruksi:</strong> Lihat animasi otomatis dengan multi-axis
+            rotation
+          </div>
+          <div class="code-block">
+            @keyframes rotate3d { transform: rotateX(...) rotateY(...) }
+          </div>
+        </div>
+      </div>
+
+      <!-- Step by Step Guide -->
+      <div class="step-guide">
+        <h3>📚 Cara Membuat 3D Flip Card Step by Step</h3>
+        <ol>
+          <li>
+            <strong>Buat HTML Structure dengan 3 level nesting:</strong>
+            <div class="code-block">
+              &lt;div class="wrapper"&gt; &lt;!-- Set perspective --&gt; &lt;div
+              class="card"&gt; &lt;!-- Container --&gt; &lt;div
+              class="card-inner"&gt; &lt;!-- Transform container --&gt; &lt;div
+              class="card-front"&gt; &lt;!-- Front side --&gt; &lt;div
+              class="card-back"&gt; &lt;!-- Back side --&gt;
+            </div>
+          </li>
+
+          <li>
+            <strong>Set CSS untuk wrapper - tambahkan perspective:</strong>
+            <div class="code-block">
+              .wrapper { perspective: 1000px; /* Semakin besar = semakin dekat
+              */ width: 300px; height: 300px; }
+            </div>
+          </li>
+
+          <li>
+            <strong>Set CSS untuk inner - aktifkan 3D:</strong>
+            <div class="code-block">
+              .card-inner { width: 100%; height: 100%; transition: transform
+              0.6s ease; transform-style: preserve-3d; /* PENTING! */ }
+            </div>
+          </li>
+
+          <li>
+            <strong>Set CSS untuk front & back - hide backface:</strong>
+            <div class="code-block">
+              .card-front, .card-back { position: absolute; width: 100%; height:
+              100%; backface-visibility: hidden; /* PENTING! */ } .card-back {
+              transform: rotateY(180deg); /* Posisi 180 deg */ }
+            </div>
+          </li>
+
+          <li>
+            <strong>Trigger rotasi dengan transform:</strong>
+            <div class="code-block">
+              .card-inner.flipped { transform: rotateY(180deg); } /* Atau dengan
+              hover */ .wrapper:hover .card-inner { transform: rotateY(180deg);
+              }
+            </div>
+          </li>
+
+          <li>
+            <strong>Optional - Tambah JavaScript untuk kontrol:</strong>
+            <div class="code-block">
+              card.addEventListener('click', () => { inner.style.transform =
+              'rotateY(180deg)'; });
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Key Concepts -->
+      <div class="step-guide">
+        <h3>🔑 Konsep Penting</h3>
+        <ol>
+          <li>
+            <span class="highlight">perspective</span>: Menciptakan ruang 3D di
+            container (semakin kecil = efek ditekstop lebih dalam)
+          </li>
+          <li>
+            <span class="highlight">transform-style: preserve-3d</span>: Child
+            elements tetap dalam ruang 3D (jangan gunakan `flat`)
+          </li>
+          <li>
+            <span class="highlight">backface-visibility: hidden</span>:
+            Sembunyikan sisi belakang saat di-flip
+          </li>
+          <li>
+            <span class="highlight">rotateY(180deg)</span>: Rotasi di axis Y
+            untuk flip effect
+          </li>
+          <li>
+            <span class="highlight">transition</span>: Membuat animasi smooth
+            dari awal ke akhir transform
+          </li>
+        </ol>
+      </div>
+
+      <!-- Performance Tips -->
+      <div class="step-guide">
+        <h3>⚡ Performance Tips</h3>
+        <ol>
+          <li>
+            Gunakan <span class="highlight">will-change: transform</span> untuk
+            hint ke browser
+          </li>
+          <li>
+            Gunakan
+            <span class="highlight">transform: translateZ(0)</span> untuk force
+            GPU acceleration
+          </li>
+          <li>
+            Hindari mengubah layout properties (width, height) saat animasi
+          </li>
+          <li>
+            Gunakan <span class="highlight">requestAnimationFrame</span> untuk
+            smooth updates di JavaScript
+          </li>
+        </ol>
+      </div>
+
+      <!-- Interactive Tilt Example -->
+      <script>
+        // Tilt Demo
+        const tiltDemo = document.getElementById("tiltDemo");
+        const tiltCard = tiltDemo.querySelector(".tilt-card");
+
+        tiltDemo.addEventListener("mousemove", function (e) {
+          const rect = tiltDemo.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) * 0.1;
+          const rotateY = (centerX - x) * 0.1;
+
+          tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        tiltDemo.addEventListener("mouseleave", function () {
+          tiltCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+      </script>
+    </div>
+  </body>
+</html>
